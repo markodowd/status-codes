@@ -11,5 +11,7 @@ repository = "https://github.com/markodowd/status-codes"
 documentation = "https://docs.rs/status-codes"
 keywords = ["http", "status-codes", "smtp", "ftp", "websocket"]
 categories = ["network-programming", "web-programming", "email"]
+# Files published to crates.io. Cargo.toml and Cargo.lock are always included.
+include = ["/src/**/*.rs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
 
 [dependencies]

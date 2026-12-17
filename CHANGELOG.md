@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The package published to crates.io now contains only the source code,
+  README, CHANGELOG and license, leaving out repository files such as the
+  GitHub templates and CI workflow.
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed
