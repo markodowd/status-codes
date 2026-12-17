@@ -1,5 +1,7 @@
 # status-codes
 
+[![CI](https://github.com/markodowd/status-codes/actions/workflows/ci.yml/badge.svg)](https://github.com/markodowd/status-codes/actions/workflows/ci.yml)
+
 Descriptive status codes for common network protocols, so your code can say
 `http::NOT_FOUND_404` instead of a bare `404`.
 
