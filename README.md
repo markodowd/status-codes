@@ -34,7 +34,7 @@ Rust standard library, and it contains no `unsafe` code
 | `smtp` | SMTP reply codes | RFC 5321, RFC 4954, RFC 7504 | Same as `ftp` |
 | `sip` | SIP response codes | RFC 3261 and extensions | `is_provisional`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error`, `is_global_failure` |
 | `rtsp` | RTSP status codes | RFC 7826 (2.0), RFC 2326 (1.0) | Same as `http` |
-| `nntp` | NNTP response codes | RFC 3977, RFC 4642–4644 | `is_informative`, `is_completed`, `is_continue`, `is_command_failed`, `is_command_error` |
+| `nntp` | NNTP response codes | RFC 3977, RFC 4642–4644, RFC 8054 | `is_informative`, `is_completed`, `is_continue`, `is_command_failed`, `is_command_error` |
 | `websocket` | WebSocket close codes | RFC 6455 | `is_protocol_defined`, `is_registered`, `is_private_use`, `is_reserved` |
 
 Every module also has a `reason_phrase(code)` function that returns the

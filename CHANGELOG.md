@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `nntp::COMPRESSION_ACTIVE_206` (RFC 8054) and
+  `nntp::CANNOT_INITIATE_TLS_580` (RFC 4642).
+
+### Fixed
+
+- `rtsp` reason phrases for 456 and 472 now match RFC 7826's capitalisation:
+  "Header Field Not Valid for Resource" and "Failure to Establish Secure
+  Connection".
+- Documented that RTSP 463 means "Key Management Failure" in RTSP 1.0, and
+  that NNTP 502 also means "command not permitted" after most commands.
+
 ## [0.2.1] - 2026-12-17
 
 ### Added
