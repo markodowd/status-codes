@@ -30,8 +30,8 @@ Rust standard library, and it contains no `unsafe` code
 | Module | Protocol | Specification | Range checks |
 |---|---|---|---|
 | `http` | HTTP status codes | RFC 9110 and extensions | `is_informational`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error` |
-| `ftp` | FTP reply codes | RFC 959, RFC 2428 | `is_positive_preliminary`, `is_positive_completion`, `is_positive_intermediate`, `is_transient_negative`, `is_permanent_negative` |
-| `smtp` | SMTP reply codes | RFC 5321, RFC 4954, RFC 7504 | Same as `ftp` |
+| `ftp` | FTP reply codes | RFC 959, RFC 2428, RFC 2228 | `is_positive_preliminary`, `is_positive_completion`, `is_positive_intermediate`, `is_transient_negative`, `is_permanent_negative`, `is_protected` |
+| `smtp` | SMTP reply codes | RFC 5321, RFC 4954, RFC 7504, RFC 3207 | Same as `ftp`, except `is_protected` |
 | `sip` | SIP response codes | RFC 3261 and extensions | `is_provisional`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error`, `is_global_failure` |
 | `rtsp` | RTSP status codes | RFC 7826 (2.0), RFC 2326 (1.0) | Same as `http` |
 | `nntp` | NNTP response codes | RFC 3977, RFC 4642–4644, RFC 8054 | `is_informative`, `is_completed`, `is_continue`, `is_command_failed`, `is_command_error` |

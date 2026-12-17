@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The FTP security extension reply codes from RFC 2228, used by FTPS
+  (RFC 4217): `ftp::USER_LOGGED_IN_AUTHORIZED_232`,
+  `SECURITY_DATA_EXCHANGE_COMPLETE_234`, `SECURITY_DATA_EXCHANGE_SUCCESSFUL_235`,
+  `SECURITY_MECHANISM_OK_334`, `SECURITY_DATA_ACCEPTABLE_335`,
+  `USER_NAME_OKAY_NEED_PASSWORD_CHALLENGE_336`,
+  `NEED_UNAVAILABLE_SECURITY_RESOURCE_431`, `COMMAND_PROTECTION_LEVEL_DENIED_533`,
+  `REQUEST_DENIED_FOR_POLICY_REASONS_534`, `FAILED_SECURITY_CHECK_535`,
+  `PROT_LEVEL_NOT_SUPPORTED_536`, `COMMAND_PROTECTION_LEVEL_NOT_SUPPORTED_537`,
+  and the protected replies `INTEGRITY_PROTECTED_REPLY_631`,
+  `CONFIDENTIALITY_AND_INTEGRITY_PROTECTED_REPLY_632` and
+  `CONFIDENTIALITY_PROTECTED_REPLY_633`.
+- `ftp::is_protected`, a range check for the 6xx protected replies.
+
+### Changed
+
+- `smtp::reason_phrase(538)` now returns "Encryption Required For Requested
+  Authentication Mechanism" instead of "Encryption Required", matching
+  RFC 4954: encryption is required for the chosen authentication mechanism,
+  not for mail in general.
+
+### Fixed
+
+- Documented the STARTTLS meanings that RFC 3207 gives SMTP 454 ("TLS not
+  available due to temporary reason") and 530 ("Must issue a STARTTLS command
+  first").
+
 ## [0.2.3] - 2026-12-17
 
 ### Added
