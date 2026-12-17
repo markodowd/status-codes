@@ -150,15 +150,15 @@ status_codes! {
 // Names used before RFC 9110. These are plain constants rather than entries in
 // `status_codes!`, because each number can only appear there once.
 
-#[deprecated(note = "renamed to `UNUSED_306`, the name used by RFC 9110")]
+#[deprecated(since = "0.2.0", note = "renamed to `UNUSED_306`, the name used by RFC 9110")]
 pub const RESERVED_306: u16 = UNUSED_306;
-#[deprecated(note = "renamed to `CONTENT_TOO_LARGE_413` in RFC 9110")]
+#[deprecated(since = "0.2.0", note = "renamed to `CONTENT_TOO_LARGE_413` in RFC 9110")]
 pub const REQUEST_ENTITY_TOO_LARGE_413: u16 = CONTENT_TOO_LARGE_413;
-#[deprecated(note = "renamed to `URI_TOO_LONG_414` in RFC 9110")]
+#[deprecated(since = "0.2.0", note = "renamed to `URI_TOO_LONG_414` in RFC 9110")]
 pub const REQUEST_URI_TOO_LONG_414: u16 = URI_TOO_LONG_414;
-#[deprecated(note = "renamed to `RANGE_NOT_SATISFIABLE_416` in RFC 9110")]
+#[deprecated(since = "0.2.0", note = "renamed to `RANGE_NOT_SATISFIABLE_416` in RFC 9110")]
 pub const REQUESTED_RANGE_NOT_SATISFIABLE_416: u16 = RANGE_NOT_SATISFIABLE_416;
-#[deprecated(note = "renamed to `UNPROCESSABLE_CONTENT_422` in RFC 9110")]
+#[deprecated(since = "0.2.0", note = "renamed to `UNPROCESSABLE_CONTENT_422` in RFC 9110")]
 pub const UNPROCESSABLE_ENTITY_422: u16 = UNPROCESSABLE_CONTENT_422;
 
 #[cfg(test)]

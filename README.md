@@ -47,7 +47,7 @@ or add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-status-codes = "0.1.1"
+status-codes = "0.2"
 ```
 
 It uses the Rust 2024 edition, so it needs Rust 1.85 or later.
