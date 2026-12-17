@@ -2,13 +2,14 @@
 
 ## Supported versions
 
-Security fixes are released for the latest `0.1.x` version only. Please
-upgrade to the latest release before reporting a problem.
+Security fixes are released for the latest version only. Please upgrade to
+the [latest release](https://crates.io/crates/status-codes) before reporting a
+problem.
 
 | Version | Supported |
 |---|---|
-| Latest 0.1.x | Yes |
-| Older 0.1.x releases | No; upgrade to the latest 0.1.x |
+| Latest release | Yes |
+| Older releases | No; upgrade to the latest release |
 
 ## Scope
 
