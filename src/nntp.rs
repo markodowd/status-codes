@@ -7,6 +7,7 @@
 //! - RFC 4642 - <https://www.rfc-editor.org/rfc/rfc4642> (STARTTLS)
 //! - RFC 4643 - <https://www.rfc-editor.org/rfc/rfc4643> (AUTHINFO)
 //! - RFC 4644 - <https://www.rfc-editor.org/rfc/rfc4644> (streaming)
+//! - RFC 8054 - <https://www.rfc-editor.org/rfc/rfc8054> (COMPRESS)
 //!
 //! ```
 //! use status_codes::nntp;
@@ -56,6 +57,8 @@ status_codes! {
     /// RFC 4644.
     STREAMING_PERMITTED_203 = 203, "Streaming Permitted";
     CONNECTION_CLOSING_205 = 205, "Connection Closing";
+    /// RFC 8054.
+    COMPRESSION_ACTIVE_206 = 206, "Compression Active";
     GROUP_SELECTED_211 = 211, "Group Selected";
     INFORMATION_FOLLOWS_215 = 215, "Information Follows";
     ARTICLE_FOLLOWS_220 = 220, "Article Follows";
@@ -119,9 +122,15 @@ status_codes! {
     // 5xx Command Error
     UNKNOWN_COMMAND_500 = 500, "Unknown Command";
     SYNTAX_ERROR_501 = 501, "Syntax Error";
+    /// Means "service permanently unavailable" only on the initial connection
+    /// and after `MODE READER`, when the server then closes the connection.
+    /// After any other command it means the command is not permitted, which
+    /// RFC 4642, RFC 4643 and RFC 8054 call "Command Unavailable".
     SERVICE_PERMANENTLY_UNAVAILABLE_502 = 502, "Service Permanently Unavailable";
     FEATURE_NOT_SUPPORTED_503 = 503, "Feature Not Supported";
     BASE64_ENCODING_ERROR_504 = 504, "Base64 Encoding Error";
+    /// RFC 4642.
+    CANNOT_INITIATE_TLS_580 = 580, "Cannot Initiate TLS Negotiation";
 }
 
 #[cfg(test)]
@@ -133,6 +142,8 @@ mod tests {
         assert_eq!(CAPABILITY_LIST_FOLLOWS_101, 101);
         assert_eq!(ARTICLE_FOLLOWS_220, 220);
         assert_eq!(BASE64_ENCODING_ERROR_504, 504);
+        assert_eq!(COMPRESSION_ACTIVE_206, 206);
+        assert_eq!(CANNOT_INITIATE_TLS_580, 580);
     }
 
     #[test]
@@ -142,6 +153,8 @@ mod tests {
         assert!(is_continue(SEND_ARTICLE_TO_POST_340));
         assert!(is_command_failed(NO_SUCH_NEWSGROUP_411));
         assert!(is_command_error(UNKNOWN_COMMAND_500));
+        assert!(is_completed(COMPRESSION_ACTIVE_206));
+        assert!(is_command_error(CANNOT_INITIATE_TLS_580));
         assert!(!is_command_error(600));
     }
 

@@ -85,14 +85,15 @@ status_codes! {
     NOT_ENOUGH_BANDWIDTH_453 = 453, "Not Enough Bandwidth";
     SESSION_NOT_FOUND_454 = 454, "Session Not Found";
     METHOD_NOT_VALID_IN_THIS_STATE_455 = 455, "Method Not Valid In This State";
-    HEADER_FIELD_NOT_VALID_FOR_RESOURCE_456 = 456, "Header Field Not Valid For Resource";
+    HEADER_FIELD_NOT_VALID_FOR_RESOURCE_456 = 456, "Header Field Not Valid for Resource";
     INVALID_RANGE_457 = 457, "Invalid Range";
     PARAMETER_IS_READ_ONLY_458 = 458, "Parameter Is Read-Only";
     AGGREGATE_OPERATION_NOT_ALLOWED_459 = 459, "Aggregate Operation Not Allowed";
     ONLY_AGGREGATE_OPERATION_ALLOWED_460 = 460, "Only Aggregate Operation Allowed";
     UNSUPPORTED_TRANSPORT_461 = 461, "Unsupported Transport";
     DESTINATION_UNREACHABLE_462 = 462, "Destination Unreachable";
-    /// RTSP 2.0.
+    /// RTSP 2.0. In RTSP 1.0, RFC 4567 registered 463 as "Key Management
+    /// Failure"; RTSP 2.0 uses [`KEY_MANAGEMENT_ERROR_466`] for that instead.
     DESTINATION_PROHIBITED_463 = 463, "Destination Prohibited";
     /// RTSP 2.0.
     DATA_TRANSPORT_NOT_READY_YET_464 = 464, "Data Transport Not Ready Yet";
@@ -105,7 +106,7 @@ status_codes! {
     /// RTSP 2.0.
     CONNECTION_CREDENTIALS_NOT_ACCEPTED_471 = 471, "Connection Credentials Not Accepted";
     /// RTSP 2.0.
-    FAILURE_TO_ESTABLISH_SECURE_CONNECTION_472 = 472, "Failure To Establish Secure Connection";
+    FAILURE_TO_ESTABLISH_SECURE_CONNECTION_472 = 472, "Failure to Establish Secure Connection";
 
     // 5xx Server Error
     INTERNAL_SERVER_ERROR_500 = 500, "Internal Server Error";
@@ -149,6 +150,14 @@ mod tests {
         assert_eq!(
             reason_phrase(REQUEST_URI_TOO_LONG_414),
             Some("Request-URI Too Long")
+        );
+        assert_eq!(
+            reason_phrase(HEADER_FIELD_NOT_VALID_FOR_RESOURCE_456),
+            Some("Header Field Not Valid for Resource")
+        );
+        assert_eq!(
+            reason_phrase(FAILURE_TO_ESTABLISH_SECURE_CONNECTION_472),
+            Some("Failure to Establish Secure Connection")
         );
         assert_eq!(reason_phrase(299), None);
     }
