@@ -36,6 +36,9 @@
 //!
 //! To add another protocol, see the [contributing guide](https://github.com/markodowd/status-codes/blob/main/CONTRIBUTING.md).
 
+#![no_std]
+#![forbid(unsafe_code)]
+
 #[macro_use]
 mod macros;
 

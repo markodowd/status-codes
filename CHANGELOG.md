@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The crate is now `#![no_std]`, so it can be used in embedded and other
+  environments without the Rust standard library. It needs no allocator
+  either. CI checks this by building for `thumbv6m-none-eabi`.
+- `#![forbid(unsafe_code)]`, so the compiler guarantees the crate contains no
+  `unsafe` code.
+
 ### Changed
 
 - The package published to crates.io now contains only the source code,
