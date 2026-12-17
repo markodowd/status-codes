@@ -9,6 +9,9 @@ protocols are all welcome.
   fit the crate's patterns (see [Before you start](#before-you-start)), open an
   issue to discuss it first.
 
+Everyone taking part in this project is expected to follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Development setup
 
 You need Rust 1.85 or later. Clone the repository, then run the same checks
