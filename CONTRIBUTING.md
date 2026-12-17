@@ -231,6 +231,31 @@ Every module needs at least:
   pub const REQUEST_URI_TOO_LONG_414: u16 = URI_TOO_LONG_414;
   ```
 
+## Releasing
+
+For maintainers. Releases are published by the
+[release workflow](.github/workflows/release.yml), using crates.io trusted
+publishing, so no API token is needed.
+
+1. Open a pull request that:
+   - bumps `version` in `Cargo.toml` (and `Cargo.lock`, by running
+     `cargo build`),
+   - renames `## [Unreleased]` in `CHANGELOG.md` to
+     `## [x.y.z] - YYYY-MM-DD`, adds a new empty `## [Unreleased]` above it,
+     and updates the comparison links at the bottom.
+2. Merge it once CI passes.
+3. Tag the merged commit on `main` and push the tag:
+
+   ```sh
+   git switch main && git pull
+   git tag -a vx.y.z -m "status-codes vx.y.z"
+   git push origin vx.y.z
+   ```
+
+The workflow then checks that the tag matches `Cargo.toml`, is on `main` and
+has a CHANGELOG section, runs the tests, publishes to crates.io, and creates
+the GitHub release from the CHANGELOG section.
+
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
