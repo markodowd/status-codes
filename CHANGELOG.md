@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `http` reason phrases now follow RFC 9110, the current HTTP specification:
+
+  | Code | Old phrase | New phrase |
+  |---|---|---|
+  | 306 | Reserved | Unused |
+  | 413 | Request Entity Too Large | Content Too Large |
+  | 414 | Request-URI Too Long | URI Too Long |
+  | 416 | Requested Range Not Satisfiable | Range Not Satisfiable |
+  | 422 | Unprocessable Entity | Unprocessable Content |
+
+  Code that compares `reason_phrase` results against the old text needs
+  updating.
+- The `http` module documentation now cites RFC 9110 instead of RFC 2616, and
+  codes from other RFCs name their source.
+- The crate description mentions reason phrases.
+
+### Added
+
+- `http` constants with the RFC 9110 names: `UNUSED_306`,
+  `CONTENT_TOO_LARGE_413`, `URI_TOO_LONG_414`, `RANGE_NOT_SATISFIABLE_416` and
+  `UNPROCESSABLE_CONTENT_422`.
+
+### Deprecated
+
+- The old `http` names `RESERVED_306`, `REQUEST_ENTITY_TOO_LARGE_413`,
+  `REQUEST_URI_TOO_LONG_414`, `REQUESTED_RANGE_NOT_SATISFIABLE_416` and
+  `UNPROCESSABLE_ENTITY_422`. They keep their values and still compile, with a
+  warning pointing to the new name.
+
 ## [0.1.1] - 2026-12-17
 
 ### Added
