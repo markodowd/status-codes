@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `grpc` module with the 17 gRPC status codes (`OK_0` to `UNAUTHENTICATED_16`),
+  each documented with its meaning from the gRPC specification.
+- `CODES` in every module: a list of every code the module defines, in
+  ascending order.
+- Tests that, for every module, `CODES` is in ascending order, `reason_phrase`
+  covers exactly the codes in `CODES`, and each code is in exactly one of the
+  module's ranges.
+
 ## [0.2.4] - 2026-12-17
 
 ### Added

@@ -14,6 +14,7 @@ Each protocol has its own module, with:
   both the meaning and the number are visible where the code is used.
 - **Range checks** such as `http::is_success(code)`.
 - **Reason phrases**: `http::reason_phrase(404)` returns `Some("Not Found")`.
+- **A list of every code**: `http::CODES`, in ascending order.
 
 Codes are plain `u16` numbers by default, and you convert one to text only
 when you need it. All functions are `const fn`, so they also work at compile
@@ -36,9 +37,10 @@ Rust standard library, and it contains no `unsafe` code
 | `rtsp` | RTSP status codes | RFC 7826 (2.0), RFC 2326 (1.0) | Same as `http` |
 | `nntp` | NNTP response codes | RFC 3977, RFC 4642–4644, RFC 8054 | `is_informative`, `is_completed`, `is_continue`, `is_command_failed`, `is_command_error` |
 | `websocket` | WebSocket close codes | RFC 6455 | `is_protocol_defined`, `is_registered`, `is_private_use`, `is_reserved` |
+| `grpc` | gRPC status codes | gRPC status codes, `google.rpc.Code` | None: gRPC codes have no ranges |
 
 Every module also has a `reason_phrase(code)` function that returns the
-code's text.
+code's text, and a `CODES` list of every code it defines.
 
 ## Installation
 
@@ -219,6 +221,38 @@ assert!(websocket::is_private_use(SESSION_EXPIRED));
 
 // Codes the crate doesn't define, such as your own, have no phrase.
 assert_eq!(websocket::reason_phrase(SESSION_EXPIRED), None);
+```
+
+### gRPC status codes
+
+gRPC codes are a fixed list from 0 to 16. gRPC libraries usually use `i32`,
+so convert with `i32::from`:
+
+```rust
+use status_codes::grpc;
+
+fn should_retry(status: i32) -> bool {
+    status == i32::from(grpc::UNAVAILABLE_14)
+}
+
+assert!(should_retry(14));
+assert_eq!(grpc::reason_phrase(grpc::DEADLINE_EXCEEDED_4), Some("Deadline Exceeded"));
+```
+
+### Listing every code
+
+Each module's `CODES` lists every code it defines, in ascending order:
+
+```rust
+use status_codes::http;
+
+assert_eq!(http::CODES.first(), Some(&100));
+assert!(http::CODES.contains(&http::IM_A_TEAPOT_418));
+
+// Every code in the list has a reason phrase.
+for &code in http::CODES {
+    assert!(http::reason_phrase(code).is_some());
+}
 ```
 
 ### Using several protocols together

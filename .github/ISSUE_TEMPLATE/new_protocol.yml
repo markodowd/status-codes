@@ -12,7 +12,7 @@ body:
     id: protocol
     attributes:
       label: Protocol
-      placeholder: e.g. gRPC
+      placeholder: e.g. DNS
     validations:
       required: true
   - type: textarea

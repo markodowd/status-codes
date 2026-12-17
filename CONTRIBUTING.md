@@ -127,10 +127,10 @@ mod tests {
 
 #### The `status_codes!` list
 
-The `status_codes!` macro (in `src/macros.rs`) creates both the `pub const`
-constants and the module's `reason_phrase` function from one list. **Always
-add codes through it**, never as a separate `pub const`, so that every code
-has a reason phrase.
+The `status_codes!` macro (in `src/macros.rs`) creates the `pub const`
+constants, the module's `CODES` list and its `reason_phrase` function from one
+list. **Always add codes through it**, never as a separate `pub const`, so
+that every code is in `CODES` and has a reason phrase.
 
 - One entry per code: `NAME = number, "Reason Phrase";`
 - List codes in ascending order, grouped by range under `// 2xx ...`-style
@@ -194,6 +194,10 @@ Every module needs at least:
   `#[macro_use] mod macros;`, or the `status_codes!` macro won't be found.
 - Add the module to the list in the crate documentation at the top of the
   file, and a line for it to the example below that list.
+- Add a test for it to the `tests` module at the bottom of the file, passing
+  its `CODES`, `reason_phrase` and range checks to `check`. This checks that
+  `CODES` is in ascending order, that `reason_phrase` covers exactly those
+  codes, and that every code is in exactly one range.
 
 ### 4. Update the documentation
 
