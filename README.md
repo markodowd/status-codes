@@ -260,6 +260,10 @@ cargo test
 
 The examples in this README are compiled and run as part of the test suite.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes in each release.
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
