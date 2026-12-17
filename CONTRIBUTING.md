@@ -198,6 +198,8 @@ Every module needs at least:
   crates.io allows at most five.
 - **`CHANGELOG.md`**: add an entry under `## [Unreleased]`, in an `### Added`
   section, naming the module and its specifications.
+- **`.github/ISSUE_TEMPLATE/code_correction.yml`**: add the module to the
+  "Module" dropdown, so people can report corrections for it.
 
 ### 5. Open a pull request
 

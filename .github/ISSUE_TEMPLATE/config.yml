@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docs.rs/status-codes
+    about: Every module, constant and function, with examples.
+  - name: Contributing guide
+    url: https://github.com/markodowd/status-codes/blob/main/CONTRIBUTING.md
+    about: Development setup and how to add a protocol.

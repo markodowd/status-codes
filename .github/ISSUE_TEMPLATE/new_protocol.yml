@@ -1,0 +1,56 @@
+name: New protocol
+description: Suggest adding status codes for another protocol.
+title: "[protocol] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See [CONTRIBUTING.md](https://github.com/markodowd/status-codes/blob/main/CONTRIBUTING.md#adding-a-protocol)
+        for what makes a protocol a good fit and how modules are built.
+  - type: input
+    id: protocol
+    attributes:
+      label: Protocol
+      placeholder: e.g. gRPC
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Specifications
+      description: Links to the official specification and, if there is one, the IANA registry.
+      placeholder: |
+        - RFC 9999: https://www.rfc-editor.org/rfc/rfc9999
+        - IANA registry: https://www.iana.org/assignments/...
+    validations:
+      required: true
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit
+      options:
+        - label: The protocol uses numeric codes, not words such as `+OK` / `-ERR`.
+          required: true
+        - label: Every code fits in a `u16` (0–65535).
+          required: true
+  - type: textarea
+    id: ranges
+    attributes:
+      label: Code ranges
+      description: Does the specification give ranges of codes a meaning (like HTTP's 4xx for client errors)? If so, what are they called?
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Why it would be useful
+      description: Where the protocol is used, and how you would use the codes.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to open the pull request?
+      options:
+        - Yes, I'd like to add it
+        - Maybe, with some help
+        - No, just suggesting it
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+name: Wrong code or reason phrase
+description: A status code, constant or reason phrase doesn't match its specification.
+title: "[correction] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the codes accurate! Please link to the specification
+        (RFC or IANA registry) that shows the correct value.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - http
+        - ftp
+        - smtp
+        - sip
+        - rtsp
+        - nntp
+        - websocket
+        - Several modules
+    validations:
+      required: true
+  - type: input
+    id: constant
+    attributes:
+      label: Constant or code
+      description: The constant name, or the number if a code is missing.
+      placeholder: e.g. REQUEST_URI_TOO_LONG_414
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: What the crate has now, and what it should be.
+      placeholder: |
+        reason_phrase(414) returns "Request-URI Too Long", but the specification
+        calls it "URI Too Long".
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Specification
+      description: A link to the section of the RFC or registry that shows the correct value.
+      placeholder: https://www.rfc-editor.org/rfc/rfc9110#section-15.5.15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Crate version
+      placeholder: e.g. 0.1.1

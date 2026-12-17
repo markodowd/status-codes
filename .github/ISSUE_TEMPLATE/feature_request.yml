@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new function or change (to add a protocol, use "New protocol").
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The problem you'd like the crate to solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How you'd like it to work. A code example of the API you have in mind helps.
+      render: rust
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds you're using now, or other approaches you considered.
