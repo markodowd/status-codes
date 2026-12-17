@@ -20,6 +20,7 @@ body:
         - rtsp
         - nntp
         - websocket
+        - grpc
         - Several modules
     validations:
       required: true
