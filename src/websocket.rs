@@ -4,6 +4,13 @@
 //! - RFC 6455 - <https://www.rfc-editor.org/rfc/rfc6455#section-7.4>
 //! - IANA registry - <https://www.iana.org/assignments/websocket/websocket.xhtml>
 //!
+//! Reason phrases use the names from the IANA registry, written out in full
+//! where the registry abbreviates them: for example the registry's
+//! "No Status Rcvd" is "No Status Received" here.
+//!
+//! Besides the codes defined by RFC 6455, this module includes the
+//! general-purpose codes registered in the 3000–3999 range.
+//!
 //! ```
 //! use status_codes::websocket;
 //!
@@ -41,6 +48,7 @@ pub const fn is_reserved(code: u16) -> bool {
 }
 
 status_codes! {
+    // 1000–2999: defined by RFC 6455 and the IANA registry
     NORMAL_CLOSURE_1000 = 1000, "Normal Closure";
     GOING_AWAY_1001 = 1001, "Going Away";
     PROTOCOL_ERROR_1002 = 1002, "Protocol Error";
@@ -48,6 +56,7 @@ status_codes! {
     /// Reserved; must not be sent.
     RESERVED_1004 = 1004, "Reserved";
     /// Reserved; must not be sent. Means no status code was present.
+    /// "No Status Rcvd" in the IANA registry.
     NO_STATUS_RECEIVED_1005 = 1005, "No Status Received";
     /// Reserved; must not be sent. Means the connection closed without a Close
     /// frame.
@@ -55,16 +64,26 @@ status_codes! {
     INVALID_FRAME_PAYLOAD_DATA_1007 = 1007, "Invalid Frame Payload Data";
     POLICY_VIOLATION_1008 = 1008, "Policy Violation";
     MESSAGE_TOO_BIG_1009 = 1009, "Message Too Big";
+    /// "Mandatory Ext." in the IANA registry.
     MANDATORY_EXTENSION_1010 = 1010, "Mandatory Extension";
     INTERNAL_ERROR_1011 = 1011, "Internal Error";
     /// IANA registry.
     SERVICE_RESTART_1012 = 1012, "Service Restart";
     /// IANA registry.
     TRY_AGAIN_LATER_1013 = 1013, "Try Again Later";
-    /// IANA registry.
+    /// IANA registry. The server was acting as a gateway or proxy and received
+    /// an invalid response from the upstream server, like HTTP's 502.
     BAD_GATEWAY_1014 = 1014, "Bad Gateway";
     /// Reserved; must not be sent. Means the TLS handshake failed.
     TLS_HANDSHAKE_1015 = 1015, "TLS Handshake";
+
+    // 3000–3999: registered with IANA for libraries, frameworks and applications
+    /// IANA registry.
+    UNAUTHORIZED_3000 = 3000, "Unauthorized";
+    /// IANA registry.
+    FORBIDDEN_3003 = 3003, "Forbidden";
+    /// IANA registry.
+    TIMEOUT_3008 = 3008, "Timeout";
 }
 
 #[cfg(test)]
@@ -105,5 +124,22 @@ mod tests {
         assert_eq!(reason_phrase(NORMAL_CLOSURE_1000), Some("Normal Closure"));
         assert_eq!(reason_phrase(TLS_HANDSHAKE_1015), Some("TLS Handshake"));
         assert_eq!(reason_phrase(1016), None);
+    }
+
+    #[test]
+    fn registered_codes() {
+        assert_eq!(UNAUTHORIZED_3000, 3000);
+        assert_eq!(FORBIDDEN_3003, 3003);
+        assert_eq!(TIMEOUT_3008, 3008);
+
+        assert!(is_registered(UNAUTHORIZED_3000));
+        assert!(is_registered(FORBIDDEN_3003));
+        assert!(is_registered(TIMEOUT_3008));
+        assert!(!is_reserved(UNAUTHORIZED_3000));
+
+        assert_eq!(reason_phrase(UNAUTHORIZED_3000), Some("Unauthorized"));
+        assert_eq!(reason_phrase(TIMEOUT_3008), Some("Timeout"));
+        // Unassigned codes in the registered range have no phrase.
+        assert_eq!(reason_phrase(3001), None);
     }
 }

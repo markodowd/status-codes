@@ -156,6 +156,10 @@ has a reason phrase.
 - If the specification gives a name for the code, use that name exactly,
   including its punctuation and capitalisation (for example HTTP's
   `I'm a teapot` or SIP's `Call/Transaction Does Not Exist`).
+- If the specification or registry only gives an abbreviated or inconsistent
+  name, write it out in full Title Case and mention the original in a doc
+  comment. For example, the WebSocket registry's `No Status Rcvd` becomes
+  `No Status Received`, and its `Mandatory Ext.` becomes `Mandatory Extension`.
 - If the specification doesn't name codes (as with FTP, SMTP and NNTP, where
   servers send their own text), write a short Title Case description of the
   code's meaning, and say so in the module's documentation.
