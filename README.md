@@ -245,12 +245,11 @@ assert_eq!(nntp::reason_phrase(421), Some("No Next Article"));
 - **Codes from a later RFC** than the protocol's main specification have a doc
   comment naming that RFC. Run `cargo doc --open` to browse them.
 
-## Adding a protocol
+## Contributing
 
-1. Create `src/<protocol>.rs` with the constants and any range checks.
-2. Add `pub mod <protocol>;` to `src/lib.rs`.
-
-Its codes are then available as `status_codes::<protocol>::...`.
+Contributions are welcome, including corrections and new protocols. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and a
+step-by-step guide to adding a protocol.
 
 ## Testing
 

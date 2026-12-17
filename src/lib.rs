@@ -34,9 +34,7 @@
 //! assert_eq!(http::reason_phrase(299), None);
 //! ```
 //!
-//! To add another protocol (e.g. gRPC), create `src/grpc.rs` and declare
-//! `pub mod grpc;` below; its codes are then available as
-//! `status_codes::grpc::...`.
+//! To add another protocol, see the [contributing guide](https://github.com/markodowd/status-codes/blob/main/CONTRIBUTING.md).
 
 #[macro_use]
 mod macros;
