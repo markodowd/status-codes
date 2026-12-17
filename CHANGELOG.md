@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `websocket::UNAUTHORIZED_3000`, `websocket::FORBIDDEN_3003` and
+  `websocket::TIMEOUT_3008`, the general-purpose close codes registered with
+  IANA in the 3000–3999 range.
+
+### Changed
+
+- `websocket` documentation explains that reason phrases write out the IANA
+  registry's abbreviated names in full, and notes the registry's names for
+  1005 and 1010 and the meaning of 1014.
+
 ## [0.2.2] - 2026-12-17
 
 ### Added

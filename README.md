@@ -210,6 +210,9 @@ assert_eq!(
     Some("Going Away"),
 );
 
+// 3000–3999 are registered with IANA for libraries and frameworks.
+assert!(websocket::is_registered(websocket::UNAUTHORIZED_3000));
+
 // 4000–4999 are free for applications to define.
 const SESSION_EXPIRED: u16 = 4001;
 assert!(websocket::is_private_use(SESSION_EXPIRED));
