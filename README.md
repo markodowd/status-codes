@@ -1,6 +1,8 @@
 # status-codes
 
 [![CI](https://github.com/markodowd/status-codes/actions/workflows/ci.yml/badge.svg)](https://github.com/markodowd/status-codes/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/status-codes.svg)](https://crates.io/crates/status-codes)
+[![docs.rs](https://img.shields.io/docsrs/status-codes)](https://docs.rs/status-codes)
 
 Descriptive status codes for common network protocols, so your code can say
 `http::NOT_FOUND_404` instead of a bare `404`.
