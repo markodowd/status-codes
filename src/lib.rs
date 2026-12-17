@@ -23,9 +23,23 @@
 //! assert_eq!(websocket::NORMAL_CLOSURE_1000, 1000);
 //! ```
 //!
+//! Every module also has a `reason_phrase` function that turns a code into
+//! its text, returning `None` for codes the module doesn't define:
+//!
+//! ```
+//! use status_codes::{http, smtp};
+//!
+//! assert_eq!(http::reason_phrase(http::NOT_FOUND_404), Some("Not Found"));
+//! assert_eq!(smtp::reason_phrase(250), Some("OK"));
+//! assert_eq!(http::reason_phrase(299), None);
+//! ```
+//!
 //! To add another protocol (e.g. gRPC), create `src/grpc.rs` and declare
 //! `pub mod grpc;` below; its codes are then available as
 //! `status_codes::grpc::...`.
+
+#[macro_use]
+mod macros;
 
 pub mod ftp;
 pub mod http;

@@ -12,8 +12,12 @@ Each protocol has its own module, with:
 
 - **Constants** for every code, named `DESCRIPTION_NUMBER` (e.g. `OK_200`), so
   both the meaning and the number are visible where the code is used.
-- **Range checks** such as `http::is_success(code)`. They are `const fn`, so
-  they also work at compile time.
+- **Range checks** such as `http::is_success(code)`.
+- **Reason phrases**: `http::reason_phrase(404)` returns `Some("Not Found")`.
+
+Codes are plain `u16` numbers by default, and you convert one to text only
+when you need it. All functions are `const fn`, so they also work at compile
+time.
 
 The library has no dependencies, and every code is a plain `u16`, so it works
 alongside any HTTP, mail or networking crate.
@@ -30,6 +34,9 @@ alongside any HTTP, mail or networking crate.
 | `nntp` | NNTP response codes | RFC 3977, RFC 4642–4644 | `is_informative`, `is_completed`, `is_continue`, `is_command_failed`, `is_command_error` |
 | `websocket` | WebSocket close codes | RFC 6455 | `is_protocol_defined`, `is_registered`, `is_private_use`, `is_reserved` |
 
+Every module also has a `reason_phrase(code)` function that returns the
+code's text.
+
 ## Installation
 
 ```sh
@@ -40,7 +47,7 @@ or add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-status-codes = "0.1"
+status-codes = "0.1.1"
 ```
 
 It uses the Rust 2024 edition, so it needs Rust 1.85 or later.
@@ -78,6 +85,41 @@ assert_eq!(describe(404), "no such page");
 assert_eq!(describe(503), "server problem");
 ```
 
+### Converting a code to text
+
+Each module's `reason_phrase` function returns the text for a code, or `None`
+if the module doesn't define that code:
+
+```rust
+use status_codes::http;
+
+assert_eq!(http::reason_phrase(http::NOT_FOUND_404), Some("Not Found"));
+assert_eq!(http::reason_phrase(http::IM_A_TEAPOT_418), Some("I'm a teapot"));
+assert_eq!(http::reason_phrase(299), None);
+
+// Build a status line such as "404 Not Found".
+let code = http::NOT_FOUND_404;
+let line = format!("{code} {}", http::reason_phrase(code).unwrap_or("Unknown"));
+assert_eq!(line, "404 Not Found");
+
+// For just the number as a string, use `to_string`.
+assert_eq!(code.to_string(), "404");
+```
+
+The same number can have different text in different protocols:
+
+```rust
+use status_codes::{http, sip};
+
+assert_eq!(http::reason_phrase(302), Some("Found"));
+assert_eq!(sip::reason_phrase(302), Some("Moved Temporarily"));
+```
+
+HTTP, SIP, RTSP and WebSocket phrases follow the names in their
+specifications. FTP, SMTP and NNTP servers send their own free-form text with
+each reply, so the phrases for those modules are short descriptions of each
+code's meaning rather than text you will see on the wire.
+
 ### Range checks
 
 ```rust
@@ -108,6 +150,14 @@ fn should_retry(reply: u16) -> bool {
 assert!(should_retry(smtp::MAILBOX_BUSY_450));
 assert!(!should_retry(smtp::MAILBOX_UNAVAILABLE_550));
 assert!(smtp::is_positive_intermediate(smtp::START_MAIL_INPUT_354));
+
+// Describe the reply in a log message.
+let reply = smtp::MAILBOX_UNAVAILABLE_550;
+let message = format!(
+    "delivery failed: {reply} {}",
+    smtp::reason_phrase(reply).unwrap_or("Unknown Reply"),
+);
+assert_eq!(message, "delivery failed: 550 Mailbox Unavailable");
 ```
 
 ### FTP login flow
@@ -135,6 +185,9 @@ use status_codes::sip;
 assert!(sip::is_provisional(sip::RINGING_180));
 assert!(sip::is_client_error(sip::BUSY_HERE_486));
 assert!(sip::is_global_failure(sip::DECLINE_603));
+
+// Show the caller why the call didn't connect.
+assert_eq!(sip::reason_phrase(sip::BUSY_HERE_486), Some("Busy Here"));
 ```
 
 ### WebSocket close codes
@@ -148,9 +201,18 @@ use status_codes::websocket;
 assert!(!websocket::is_reserved(websocket::NORMAL_CLOSURE_1000));
 assert!(websocket::is_reserved(websocket::ABNORMAL_CLOSURE_1006));
 
+// Text for a close code received from the other side.
+assert_eq!(
+    websocket::reason_phrase(websocket::GOING_AWAY_1001),
+    Some("Going Away"),
+);
+
 // 4000–4999 are free for applications to define.
 const SESSION_EXPIRED: u16 = 4001;
 assert!(websocket::is_private_use(SESSION_EXPIRED));
+
+// Codes the crate doesn't define, such as your own, have no phrase.
+assert_eq!(websocket::reason_phrase(SESSION_EXPIRED), None);
 ```
 
 ### Using several protocols together
@@ -165,6 +227,9 @@ assert!(nntp::is_command_failed(nntp::NO_SUCH_NEWSGROUP_411));
 // different protocols; the module name makes it clear which one you mean.
 assert_eq!(http::MISDIRECTED_REQUEST_421, 421);
 assert_eq!(nntp::NO_NEXT_ARTICLE_421, 421);
+
+assert_eq!(http::reason_phrase(421), Some("Misdirected Request"));
+assert_eq!(nntp::reason_phrase(421), Some("No Next Article"));
 ```
 
 ## Naming conventions
@@ -174,6 +239,9 @@ assert_eq!(nntp::NO_NEXT_ARTICLE_421, 421);
   number: `SERVICE_UNAVAILABLE_503`.
 - **Range checks** use each protocol's own terms from its specification, for
   example `is_provisional` for SIP and `is_transient_negative` for SMTP.
+- **Reason phrases** come from `reason_phrase(code)` in every module and use
+  Title Case, except where a specification spells a phrase differently (for
+  example HTTP's `I'm a teapot`).
 - **Codes from a later RFC** than the protocol's main specification have a doc
   comment naming that RFC. Run `cargo doc --open` to browse them.
 

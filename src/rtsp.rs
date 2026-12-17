@@ -11,6 +11,7 @@
 //! use status_codes::rtsp;
 //!
 //! assert_eq!(rtsp::SESSION_NOT_FOUND_454, 454);
+//! assert_eq!(rtsp::reason_phrase(rtsp::SESSION_NOT_FOUND_454), Some("Session Not Found"));
 //! assert!(rtsp::is_client_error(rtsp::UNSUPPORTED_TRANSPORT_461));
 //! ```
 
@@ -39,82 +40,84 @@ pub const fn is_server_error(code: u16) -> bool {
     code >= 500 && code <= 599
 }
 
-// 1xx Informational
-pub const CONTINUE_100: u16 = 100;
+status_codes! {
+    // 1xx Informational
+    CONTINUE_100 = 100, "Continue";
 
-// 2xx Success
-pub const OK_200: u16 = 200;
-/// RTSP 1.0 only.
-pub const CREATED_201: u16 = 201;
-/// RTSP 1.0 only.
-pub const LOW_ON_STORAGE_SPACE_250: u16 = 250;
+    // 2xx Success
+    OK_200 = 200, "OK";
+    /// RTSP 1.0 only.
+    CREATED_201 = 201, "Created";
+    /// RTSP 1.0 only.
+    LOW_ON_STORAGE_SPACE_250 = 250, "Low On Storage Space";
 
-// 3xx Redirection
-/// RTSP 1.0 only.
-pub const MULTIPLE_CHOICES_300: u16 = 300;
-pub const MOVED_PERMANENTLY_301: u16 = 301;
-/// Called "Moved Temporarily" in RTSP 1.0.
-pub const FOUND_302: u16 = 302;
-pub const SEE_OTHER_303: u16 = 303;
-pub const NOT_MODIFIED_304: u16 = 304;
-pub const USE_PROXY_305: u16 = 305;
+    // 3xx Redirection
+    /// RTSP 1.0 only.
+    MULTIPLE_CHOICES_300 = 300, "Multiple Choices";
+    MOVED_PERMANENTLY_301 = 301, "Moved Permanently";
+    /// Called "Moved Temporarily" in RTSP 1.0.
+    FOUND_302 = 302, "Found";
+    SEE_OTHER_303 = 303, "See Other";
+    NOT_MODIFIED_304 = 304, "Not Modified";
+    USE_PROXY_305 = 305, "Use Proxy";
 
-// 4xx Client Error
-pub const BAD_REQUEST_400: u16 = 400;
-pub const UNAUTHORIZED_401: u16 = 401;
-pub const PAYMENT_REQUIRED_402: u16 = 402;
-pub const FORBIDDEN_403: u16 = 403;
-pub const NOT_FOUND_404: u16 = 404;
-pub const METHOD_NOT_ALLOWED_405: u16 = 405;
-pub const NOT_ACCEPTABLE_406: u16 = 406;
-pub const PROXY_AUTHENTICATION_REQUIRED_407: u16 = 407;
-pub const REQUEST_TIMEOUT_408: u16 = 408;
-pub const GONE_410: u16 = 410;
-/// RTSP 1.0 only.
-pub const LENGTH_REQUIRED_411: u16 = 411;
-pub const PRECONDITION_FAILED_412: u16 = 412;
-/// Called "Request Entity Too Large" in RTSP 1.0.
-pub const REQUEST_MESSAGE_BODY_TOO_LARGE_413: u16 = 413;
-pub const REQUEST_URI_TOO_LONG_414: u16 = 414;
-pub const UNSUPPORTED_MEDIA_TYPE_415: u16 = 415;
-pub const PARAMETER_NOT_UNDERSTOOD_451: u16 = 451;
-/// RTSP 1.0 only; reserved in RTSP 2.0.
-pub const CONFERENCE_NOT_FOUND_452: u16 = 452;
-pub const NOT_ENOUGH_BANDWIDTH_453: u16 = 453;
-pub const SESSION_NOT_FOUND_454: u16 = 454;
-pub const METHOD_NOT_VALID_IN_THIS_STATE_455: u16 = 455;
-pub const HEADER_FIELD_NOT_VALID_FOR_RESOURCE_456: u16 = 456;
-pub const INVALID_RANGE_457: u16 = 457;
-pub const PARAMETER_IS_READ_ONLY_458: u16 = 458;
-pub const AGGREGATE_OPERATION_NOT_ALLOWED_459: u16 = 459;
-pub const ONLY_AGGREGATE_OPERATION_ALLOWED_460: u16 = 460;
-pub const UNSUPPORTED_TRANSPORT_461: u16 = 461;
-pub const DESTINATION_UNREACHABLE_462: u16 = 462;
-/// RTSP 2.0.
-pub const DESTINATION_PROHIBITED_463: u16 = 463;
-/// RTSP 2.0.
-pub const DATA_TRANSPORT_NOT_READY_YET_464: u16 = 464;
-/// RTSP 2.0.
-pub const NOTIFICATION_REASON_UNKNOWN_465: u16 = 465;
-/// RTSP 2.0.
-pub const KEY_MANAGEMENT_ERROR_466: u16 = 466;
-/// RTSP 2.0.
-pub const CONNECTION_AUTHORIZATION_REQUIRED_470: u16 = 470;
-/// RTSP 2.0.
-pub const CONNECTION_CREDENTIALS_NOT_ACCEPTED_471: u16 = 471;
-/// RTSP 2.0.
-pub const FAILURE_TO_ESTABLISH_SECURE_CONNECTION_472: u16 = 472;
+    // 4xx Client Error
+    BAD_REQUEST_400 = 400, "Bad Request";
+    UNAUTHORIZED_401 = 401, "Unauthorized";
+    PAYMENT_REQUIRED_402 = 402, "Payment Required";
+    FORBIDDEN_403 = 403, "Forbidden";
+    NOT_FOUND_404 = 404, "Not Found";
+    METHOD_NOT_ALLOWED_405 = 405, "Method Not Allowed";
+    NOT_ACCEPTABLE_406 = 406, "Not Acceptable";
+    PROXY_AUTHENTICATION_REQUIRED_407 = 407, "Proxy Authentication Required";
+    REQUEST_TIMEOUT_408 = 408, "Request Timeout";
+    GONE_410 = 410, "Gone";
+    /// RTSP 1.0 only.
+    LENGTH_REQUIRED_411 = 411, "Length Required";
+    PRECONDITION_FAILED_412 = 412, "Precondition Failed";
+    /// Called "Request Entity Too Large" in RTSP 1.0.
+    REQUEST_MESSAGE_BODY_TOO_LARGE_413 = 413, "Request Message Body Too Large";
+    REQUEST_URI_TOO_LONG_414 = 414, "Request-URI Too Long";
+    UNSUPPORTED_MEDIA_TYPE_415 = 415, "Unsupported Media Type";
+    PARAMETER_NOT_UNDERSTOOD_451 = 451, "Parameter Not Understood";
+    /// RTSP 1.0 only; reserved in RTSP 2.0.
+    CONFERENCE_NOT_FOUND_452 = 452, "Conference Not Found";
+    NOT_ENOUGH_BANDWIDTH_453 = 453, "Not Enough Bandwidth";
+    SESSION_NOT_FOUND_454 = 454, "Session Not Found";
+    METHOD_NOT_VALID_IN_THIS_STATE_455 = 455, "Method Not Valid In This State";
+    HEADER_FIELD_NOT_VALID_FOR_RESOURCE_456 = 456, "Header Field Not Valid For Resource";
+    INVALID_RANGE_457 = 457, "Invalid Range";
+    PARAMETER_IS_READ_ONLY_458 = 458, "Parameter Is Read-Only";
+    AGGREGATE_OPERATION_NOT_ALLOWED_459 = 459, "Aggregate Operation Not Allowed";
+    ONLY_AGGREGATE_OPERATION_ALLOWED_460 = 460, "Only Aggregate Operation Allowed";
+    UNSUPPORTED_TRANSPORT_461 = 461, "Unsupported Transport";
+    DESTINATION_UNREACHABLE_462 = 462, "Destination Unreachable";
+    /// RTSP 2.0.
+    DESTINATION_PROHIBITED_463 = 463, "Destination Prohibited";
+    /// RTSP 2.0.
+    DATA_TRANSPORT_NOT_READY_YET_464 = 464, "Data Transport Not Ready Yet";
+    /// RTSP 2.0.
+    NOTIFICATION_REASON_UNKNOWN_465 = 465, "Notification Reason Unknown";
+    /// RTSP 2.0.
+    KEY_MANAGEMENT_ERROR_466 = 466, "Key Management Error";
+    /// RTSP 2.0.
+    CONNECTION_AUTHORIZATION_REQUIRED_470 = 470, "Connection Authorization Required";
+    /// RTSP 2.0.
+    CONNECTION_CREDENTIALS_NOT_ACCEPTED_471 = 471, "Connection Credentials Not Accepted";
+    /// RTSP 2.0.
+    FAILURE_TO_ESTABLISH_SECURE_CONNECTION_472 = 472, "Failure To Establish Secure Connection";
 
-// 5xx Server Error
-pub const INTERNAL_SERVER_ERROR_500: u16 = 500;
-pub const NOT_IMPLEMENTED_501: u16 = 501;
-pub const BAD_GATEWAY_502: u16 = 502;
-pub const SERVICE_UNAVAILABLE_503: u16 = 503;
-pub const GATEWAY_TIMEOUT_504: u16 = 504;
-pub const RTSP_VERSION_NOT_SUPPORTED_505: u16 = 505;
-pub const OPTION_NOT_SUPPORTED_551: u16 = 551;
-/// RTSP 2.0.
-pub const PROXY_UNAVAILABLE_553: u16 = 553;
+    // 5xx Server Error
+    INTERNAL_SERVER_ERROR_500 = 500, "Internal Server Error";
+    NOT_IMPLEMENTED_501 = 501, "Not Implemented";
+    BAD_GATEWAY_502 = 502, "Bad Gateway";
+    SERVICE_UNAVAILABLE_503 = 503, "Service Unavailable";
+    GATEWAY_TIMEOUT_504 = 504, "Gateway Timeout";
+    RTSP_VERSION_NOT_SUPPORTED_505 = 505, "RTSP Version Not Supported";
+    OPTION_NOT_SUPPORTED_551 = 551, "Option Not Supported";
+    /// RTSP 2.0.
+    PROXY_UNAVAILABLE_553 = 553, "Proxy Unavailable";
+}
 
 #[cfg(test)]
 mod tests {
@@ -135,5 +138,18 @@ mod tests {
         assert!(is_client_error(INVALID_RANGE_457));
         assert!(is_server_error(OPTION_NOT_SUPPORTED_551));
         assert!(!is_server_error(600));
+    }
+
+    #[test]
+    fn reason_phrases() {
+        assert_eq!(
+            reason_phrase(SESSION_NOT_FOUND_454),
+            Some("Session Not Found")
+        );
+        assert_eq!(
+            reason_phrase(REQUEST_URI_TOO_LONG_414),
+            Some("Request-URI Too Long")
+        );
+        assert_eq!(reason_phrase(299), None);
     }
 }

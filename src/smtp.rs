@@ -9,6 +9,7 @@
 //! use status_codes::smtp;
 //!
 //! assert_eq!(smtp::OK_250, 250);
+//! assert_eq!(smtp::reason_phrase(smtp::OK_250), Some("OK"));
 //! assert!(smtp::is_transient_negative(smtp::MAILBOX_BUSY_450));
 //! ```
 
@@ -17,57 +18,59 @@ pub use crate::reply::{
     is_positive_preliminary, is_transient_negative,
 };
 
-// 2xx Positive Completion
-pub const SYSTEM_STATUS_211: u16 = 211;
-pub const HELP_MESSAGE_214: u16 = 214;
-pub const SERVICE_READY_220: u16 = 220;
-pub const SERVICE_CLOSING_TRANSMISSION_CHANNEL_221: u16 = 221;
-/// RFC 4954.
-pub const AUTHENTICATION_SUCCEEDED_235: u16 = 235;
-pub const OK_250: u16 = 250;
-pub const USER_NOT_LOCAL_WILL_FORWARD_251: u16 = 251;
-pub const CANNOT_VRFY_USER_252: u16 = 252;
+status_codes! {
+    // 2xx Positive Completion
+    SYSTEM_STATUS_211 = 211, "System Status";
+    HELP_MESSAGE_214 = 214, "Help Message";
+    SERVICE_READY_220 = 220, "Service Ready";
+    SERVICE_CLOSING_TRANSMISSION_CHANNEL_221 = 221, "Service Closing Transmission Channel";
+    /// RFC 4954.
+    AUTHENTICATION_SUCCEEDED_235 = 235, "Authentication Succeeded";
+    OK_250 = 250, "OK";
+    USER_NOT_LOCAL_WILL_FORWARD_251 = 251, "User Not Local, Will Forward";
+    CANNOT_VRFY_USER_252 = 252, "Cannot VRFY User";
 
-// 3xx Positive Intermediate
-/// RFC 4954.
-pub const SERVER_CHALLENGE_334: u16 = 334;
-pub const START_MAIL_INPUT_354: u16 = 354;
+    // 3xx Positive Intermediate
+    /// RFC 4954.
+    SERVER_CHALLENGE_334 = 334, "Server Challenge";
+    START_MAIL_INPUT_354 = 354, "Start Mail Input";
 
-// 4xx Transient Negative Completion
-pub const SERVICE_NOT_AVAILABLE_421: u16 = 421;
-/// RFC 4954.
-pub const PASSWORD_TRANSITION_NEEDED_432: u16 = 432;
-pub const MAILBOX_BUSY_450: u16 = 450;
-pub const LOCAL_ERROR_IN_PROCESSING_451: u16 = 451;
-pub const INSUFFICIENT_SYSTEM_STORAGE_452: u16 = 452;
-/// RFC 4954.
-pub const TEMPORARY_AUTHENTICATION_FAILURE_454: u16 = 454;
-pub const UNABLE_TO_ACCOMMODATE_PARAMETERS_455: u16 = 455;
+    // 4xx Transient Negative Completion
+    SERVICE_NOT_AVAILABLE_421 = 421, "Service Not Available";
+    /// RFC 4954.
+    PASSWORD_TRANSITION_NEEDED_432 = 432, "Password Transition Needed";
+    MAILBOX_BUSY_450 = 450, "Mailbox Busy";
+    LOCAL_ERROR_IN_PROCESSING_451 = 451, "Local Error In Processing";
+    INSUFFICIENT_SYSTEM_STORAGE_452 = 452, "Insufficient System Storage";
+    /// RFC 4954.
+    TEMPORARY_AUTHENTICATION_FAILURE_454 = 454, "Temporary Authentication Failure";
+    UNABLE_TO_ACCOMMODATE_PARAMETERS_455 = 455, "Unable To Accommodate Parameters";
 
-// 5xx Permanent Negative Completion
-pub const SYNTAX_ERROR_COMMAND_UNRECOGNIZED_500: u16 = 500;
-pub const SYNTAX_ERROR_IN_PARAMETERS_501: u16 = 501;
-pub const COMMAND_NOT_IMPLEMENTED_502: u16 = 502;
-pub const BAD_SEQUENCE_OF_COMMANDS_503: u16 = 503;
-pub const COMMAND_PARAMETER_NOT_IMPLEMENTED_504: u16 = 504;
-/// RFC 7504.
-pub const HOST_DOES_NOT_ACCEPT_MAIL_521: u16 = 521;
-/// RFC 4954.
-pub const AUTHENTICATION_REQUIRED_530: u16 = 530;
-/// RFC 4954.
-pub const AUTHENTICATION_MECHANISM_TOO_WEAK_534: u16 = 534;
-/// RFC 4954.
-pub const AUTHENTICATION_CREDENTIALS_INVALID_535: u16 = 535;
-/// RFC 4954.
-pub const ENCRYPTION_REQUIRED_538: u16 = 538;
-pub const MAILBOX_UNAVAILABLE_550: u16 = 550;
-pub const USER_NOT_LOCAL_551: u16 = 551;
-pub const EXCEEDED_STORAGE_ALLOCATION_552: u16 = 552;
-pub const MAILBOX_NAME_NOT_ALLOWED_553: u16 = 553;
-pub const TRANSACTION_FAILED_554: u16 = 554;
-pub const PARAMETERS_NOT_RECOGNIZED_555: u16 = 555;
-/// RFC 7504.
-pub const DOMAIN_DOES_NOT_ACCEPT_MAIL_556: u16 = 556;
+    // 5xx Permanent Negative Completion
+    SYNTAX_ERROR_COMMAND_UNRECOGNIZED_500 = 500, "Syntax Error, Command Unrecognized";
+    SYNTAX_ERROR_IN_PARAMETERS_501 = 501, "Syntax Error In Parameters";
+    COMMAND_NOT_IMPLEMENTED_502 = 502, "Command Not Implemented";
+    BAD_SEQUENCE_OF_COMMANDS_503 = 503, "Bad Sequence Of Commands";
+    COMMAND_PARAMETER_NOT_IMPLEMENTED_504 = 504, "Command Parameter Not Implemented";
+    /// RFC 7504.
+    HOST_DOES_NOT_ACCEPT_MAIL_521 = 521, "Host Does Not Accept Mail";
+    /// RFC 4954.
+    AUTHENTICATION_REQUIRED_530 = 530, "Authentication Required";
+    /// RFC 4954.
+    AUTHENTICATION_MECHANISM_TOO_WEAK_534 = 534, "Authentication Mechanism Too Weak";
+    /// RFC 4954.
+    AUTHENTICATION_CREDENTIALS_INVALID_535 = 535, "Authentication Credentials Invalid";
+    /// RFC 4954.
+    ENCRYPTION_REQUIRED_538 = 538, "Encryption Required";
+    MAILBOX_UNAVAILABLE_550 = 550, "Mailbox Unavailable";
+    USER_NOT_LOCAL_551 = 551, "User Not Local";
+    EXCEEDED_STORAGE_ALLOCATION_552 = 552, "Exceeded Storage Allocation";
+    MAILBOX_NAME_NOT_ALLOWED_553 = 553, "Mailbox Name Not Allowed";
+    TRANSACTION_FAILED_554 = 554, "Transaction Failed";
+    PARAMETERS_NOT_RECOGNIZED_555 = 555, "Parameters Not Recognized";
+    /// RFC 7504.
+    DOMAIN_DOES_NOT_ACCEPT_MAIL_556 = 556, "Domain Does Not Accept Mail";
+}
 
 #[cfg(test)]
 mod tests {
@@ -86,5 +89,15 @@ mod tests {
         assert!(is_positive_intermediate(START_MAIL_INPUT_354));
         assert!(is_transient_negative(MAILBOX_BUSY_450));
         assert!(is_permanent_negative(TRANSACTION_FAILED_554));
+    }
+
+    #[test]
+    fn reason_phrases() {
+        assert_eq!(reason_phrase(OK_250), Some("OK"));
+        assert_eq!(
+            reason_phrase(CANNOT_VRFY_USER_252),
+            Some("Cannot VRFY User")
+        );
+        assert_eq!(reason_phrase(299), None);
     }
 }
