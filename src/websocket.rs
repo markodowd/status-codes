@@ -1,0 +1,99 @@
+//! Descriptive WebSocket close codes, for code readability.
+//!
+//! See:
+//! - RFC 6455 - <https://www.rfc-editor.org/rfc/rfc6455#section-7.4>
+//! - IANA registry - <https://www.iana.org/assignments/websocket/websocket.xhtml>
+//!
+//! ```
+//! use status_codes::websocket;
+//!
+//! assert_eq!(websocket::NORMAL_CLOSURE_1000, 1000);
+//! assert!(websocket::is_reserved(websocket::ABNORMAL_CLOSURE_1006));
+//! assert!(websocket::is_private_use(4001));
+//! ```
+
+/// Returns `true` if `code` is in 1000–2999, the range defined by RFC 6455
+/// and its extensions.
+pub const fn is_protocol_defined(code: u16) -> bool {
+    code >= 1000 && code <= 2999
+}
+
+/// Returns `true` if `code` is in 3000–3999, the range registered with IANA
+/// for libraries, frameworks and applications.
+pub const fn is_registered(code: u16) -> bool {
+    code >= 3000 && code <= 3999
+}
+
+/// Returns `true` if `code` is in 4000–4999, the range for private use by
+/// applications.
+pub const fn is_private_use(code: u16) -> bool {
+    code >= 4000 && code <= 4999
+}
+
+/// Returns `true` if `code` is reserved and must not be sent in a Close
+/// frame (1004, 1005, 1006 and 1015).
+pub const fn is_reserved(code: u16) -> bool {
+    matches!(
+        code,
+        RESERVED_1004 | NO_STATUS_RECEIVED_1005 | ABNORMAL_CLOSURE_1006 | TLS_HANDSHAKE_1015
+    )
+}
+
+pub const NORMAL_CLOSURE_1000: u16 = 1000;
+pub const GOING_AWAY_1001: u16 = 1001;
+pub const PROTOCOL_ERROR_1002: u16 = 1002;
+pub const UNSUPPORTED_DATA_1003: u16 = 1003;
+/// Reserved; must not be sent.
+pub const RESERVED_1004: u16 = 1004;
+/// Reserved; must not be sent. Means no status code was present.
+pub const NO_STATUS_RECEIVED_1005: u16 = 1005;
+/// Reserved; must not be sent. Means the connection closed without a Close
+/// frame.
+pub const ABNORMAL_CLOSURE_1006: u16 = 1006;
+pub const INVALID_FRAME_PAYLOAD_DATA_1007: u16 = 1007;
+pub const POLICY_VIOLATION_1008: u16 = 1008;
+pub const MESSAGE_TOO_BIG_1009: u16 = 1009;
+pub const MANDATORY_EXTENSION_1010: u16 = 1010;
+pub const INTERNAL_ERROR_1011: u16 = 1011;
+/// IANA registry.
+pub const SERVICE_RESTART_1012: u16 = 1012;
+/// IANA registry.
+pub const TRY_AGAIN_LATER_1013: u16 = 1013;
+/// IANA registry.
+pub const BAD_GATEWAY_1014: u16 = 1014;
+/// Reserved; must not be sent. Means the TLS handshake failed.
+pub const TLS_HANDSHAKE_1015: u16 = 1015;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn values() {
+        assert_eq!(NORMAL_CLOSURE_1000, 1000);
+        assert_eq!(POLICY_VIOLATION_1008, 1008);
+        assert_eq!(TLS_HANDSHAKE_1015, 1015);
+    }
+
+    #[test]
+    fn ranges() {
+        assert!(is_protocol_defined(NORMAL_CLOSURE_1000));
+        assert!(is_protocol_defined(2999));
+        assert!(is_registered(3000));
+        assert!(is_private_use(4999));
+
+        assert!(!is_protocol_defined(999));
+        assert!(!is_registered(2999));
+        assert!(!is_private_use(5000));
+    }
+
+    #[test]
+    fn reserved() {
+        assert!(is_reserved(RESERVED_1004));
+        assert!(is_reserved(NO_STATUS_RECEIVED_1005));
+        assert!(is_reserved(ABNORMAL_CLOSURE_1006));
+        assert!(is_reserved(TLS_HANDSHAKE_1015));
+        assert!(!is_reserved(NORMAL_CLOSURE_1000));
+        assert!(!is_reserved(INTERNAL_ERROR_1011));
+    }
+}

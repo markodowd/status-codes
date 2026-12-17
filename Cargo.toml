@@ -1,0 +1,15 @@
+[package]
+name = "status-codes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Mark O'Dowd <contact@markodowd.dev>"]
+description = "Descriptive status code constants and range checks for HTTP, FTP, SMTP, SIP, RTSP, NNTP and WebSocket."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/markodowd/status-codes"
+documentation = "https://docs.rs/status-codes"
+keywords = ["http", "status-codes", "smtp", "ftp", "websocket"]
+categories = ["network-programming", "web-programming", "email"]
+
+[dependencies]
