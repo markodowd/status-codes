@@ -218,6 +218,14 @@ Every module needs at least:
   it needs a new minor version (for example 0.2.0) while the crate is below
   1.0. Prefer adding a correctly named constant and marking the old one with
   `#[deprecated]`.
+- **Deprecated names** are plain `pub const` items placed after the
+  `status_codes!` list, set to the new constant, because each number can only
+  appear once in the list. See the end of `src/http.rs` for examples:
+
+  ```rust
+  #[deprecated(note = "renamed to `URI_TOO_LONG_414` in RFC 9110")]
+  pub const REQUEST_URI_TOO_LONG_414: u16 = URI_TOO_LONG_414;
+  ```
 
 ## License
 

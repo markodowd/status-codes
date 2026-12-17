@@ -26,7 +26,7 @@ alongside any HTTP, mail or networking crate.
 
 | Module | Protocol | Specification | Range checks |
 |---|---|---|---|
-| `http` | HTTP status codes | RFC 2616, RFC 6585, RFC 4918 | `is_informational`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error` |
+| `http` | HTTP status codes | RFC 9110 and extensions | `is_informational`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error` |
 | `ftp` | FTP reply codes | RFC 959, RFC 2428 | `is_positive_preliminary`, `is_positive_completion`, `is_positive_intermediate`, `is_transient_negative`, `is_permanent_negative` |
 | `smtp` | SMTP reply codes | RFC 5321, RFC 4954, RFC 7504 | Same as `ftp` |
 | `sip` | SIP response codes | RFC 3261 and extensions | `is_provisional`, `is_success`, `is_redirect`, `is_client_error`, `is_server_error`, `is_global_failure` |
