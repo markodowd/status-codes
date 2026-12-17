@@ -2,19 +2,21 @@
 
 ## Supported versions
 
-Security fixes are released for the latest `0.1.x` version only. Please
-upgrade to the latest release before reporting a problem.
+Security fixes are released for the latest version only. Please upgrade to
+the [latest release](https://crates.io/crates/status-codes) before reporting a
+problem.
 
 | Version | Supported |
 |---|---|
-| Latest 0.1.x | Yes |
-| Older 0.1.x releases | No; upgrade to the latest 0.1.x |
+| Latest release | Yes |
+| Older releases | No; upgrade to the latest release |
 
 ## Scope
 
 `status-codes` contains only constants and `const fn` lookups. It has no
-dependencies, uses no `unsafe` code, and does no input/output, so security
-problems are unlikely. Examples of what would count:
+dependencies, does no input/output, and uses no `unsafe` code, which the
+compiler enforces with `#![forbid(unsafe_code)]`. Security problems are
+therefore unlikely. Examples of what would count:
 
 - a crash (panic) or excessive resource use in one of the crate's functions,
 - a problem in the published crate itself, such as unexpected code or files

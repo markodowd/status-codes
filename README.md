@@ -20,7 +20,10 @@ when you need it. All functions are `const fn`, so they also work at compile
 time.
 
 The library has no dependencies, and every code is a plain `u16`, so it works
-alongside any HTTP, mail or networking crate.
+alongside any HTTP, mail or networking crate. It is `#![no_std]` and needs no
+allocator, so it also works in embedded and other environments without the
+Rust standard library, and it contains no `unsafe` code
+(`#![forbid(unsafe_code)]`).
 
 ## Supported protocols
 
